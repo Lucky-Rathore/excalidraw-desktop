@@ -1,0 +1,5 @@
+# The pkg-config on PATH may be Homebrew's, whose default search path omits the
+# system directories. Pin the full Debian/Ubuntu set so the GTK/WebKit sys-crates
+# can find cairo, pango, gdk, xproto, shared-mime-info, etc.
+[env]
+PKG_CONFIG_PATH = { value = "/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig", force = true }

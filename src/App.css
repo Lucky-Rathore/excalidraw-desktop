@@ -1,0 +1,12 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Excalidraw fills the window and needs an explicitly sized parent. */
+.app {
+  height: 100%;
+  position: relative;
+}
