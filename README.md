@@ -7,6 +7,22 @@ window, and its fonts are bundled locally so the app works completely offline.
 > An unofficial community wrapper. Not affiliated with or endorsed by the
 > Excalidraw team.
 
+## Download
+
+**Prebuilt installers are available on the
+[Releases page](https://github.com/Lucky-Rathore/excalidraw-desktop/releases/latest) —
+no Rust or Node toolchain needed.** Download the file for your distribution:
+
+| Format | File | How to install |
+| ------ | ---- | -------------- |
+| **Portable** (any distro) | [Excalidraw-Desktop-0.1.0-linux-x86_64.AppImage](https://github.com/Lucky-Rathore/excalidraw-desktop/releases/download/v0.1.0/Excalidraw-Desktop-0.1.0-linux-x86_64.AppImage) | `chmod +x Excalidraw-Desktop-*.AppImage` then run it |
+| **Debian / Ubuntu** | [Excalidraw-Desktop-0.1.0-linux-amd64.deb](https://github.com/Lucky-Rathore/excalidraw-desktop/releases/download/v0.1.0/Excalidraw-Desktop-0.1.0-linux-amd64.deb) | `sudo apt install ./Excalidraw-Desktop-*.deb` |
+| **Fedora / openSUSE** | [Excalidraw-Desktop-0.1.0-linux-x86_64.rpm](https://github.com/Lucky-Rathore/excalidraw-desktop/releases/download/v0.1.0/Excalidraw-Desktop-0.1.0-linux-x86_64.rpm) | `sudo dnf install ./Excalidraw-Desktop-*.rpm` |
+
+Only Linux x86_64 builds are published so far. macOS (`.dmg`) and Windows
+(`.msi`) installers can be built from source — see
+[Building a release](#building-a-release).
+
 ## Why
 
 The Excalidraw web app is excellent, but it lives in a browser tab. This wraps
@@ -15,6 +31,17 @@ the official `@excalidraw/excalidraw` React package in a Tauri shell, so you get
 - A standalone app window — no tab, no address bar, no accidental navigation.
 - A ~10 MB binary instead of a bundled Chromium, since Tauri uses the OS webview.
 - Fully offline operation, including Excalidraw's handwriting fonts.
+- Tabs, and real file open/save backed by the native file dialog.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| -------- | ------ |
+| `Ctrl+S` | Save to the current file |
+| `Ctrl+Shift+S` | Save As… |
+| `Ctrl+O` | Open a `.excalidraw` file |
+| `Ctrl+T` | New tab |
+| `Ctrl+W` | Close tab |
 
 ## Stack
 
@@ -43,7 +70,7 @@ macOS, Windows, and other Linux distributions.
 ## Getting started
 
 ```bash
-git clone https://github.com/<your-username>/excalidraw-desktop.git
+git clone https://github.com/Lucky-Rathore/excalidraw-desktop.git
 cd excalidraw-desktop
 npm install
 npm run tauri dev
