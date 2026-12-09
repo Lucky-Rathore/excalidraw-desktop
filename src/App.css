@@ -5,8 +5,100 @@ body,
   margin: 0;
 }
 
-/* Excalidraw fills the window and needs an explicitly sized parent. */
 .app {
   height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  height: 36px;
+  background: var(--island-bg-color, #ececf4);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 12px;
+  max-width: 180px;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.65);
+  cursor: default;
+  user-select: none;
+}
+
+.tab.active {
+  background: rgba(255, 255, 255, 0.7);
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.tab-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.tab-new {
+  border: none;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 16px;
+  line-height: 1;
+  width: 36px;
+  cursor: pointer;
+}
+
+.tab-new:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.tab-actions {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+}
+
+.tab-action {
+  border: none;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  background: transparent;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 12px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.tab-action:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* Excalidraw fills the remaining space and needs an explicitly sized parent. */
+.canvas-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
   position: relative;
 }
